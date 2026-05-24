@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interactive Sorting Algorithm Visualizer</title>
+    <meta name="description" content="Visualize 9 sorting algorithms step-by-step with custom arrays, compare mode, and educational content. Built with stunning glassmorphism UI.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+    <!-- Animated Background Orbs -->
+    <div id="bg-orbs" aria-hidden="true">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+        <div class="orb orb-3"></div>
+    </div>
+
+    <!-- Header -->
+    <header id="app-header">
+        <div id="header-content">
+            <h1 id="app-title">
+                <span class="title-sort">Shorting</span>
+            </h1>
+            <p id="app-subtitle">Interactive Sorting Algorithm Visualizer</p>
+        </div>
+    </header>
+
+    <!-- Input Panel -->
+    <section id="input-panel" class="glass-card">
+        <div id="input-top-row">
+            <!-- Custom Array Input -->
+            <div id="array-input-group">
+                <label for="array-input" class="input-label">Custom Array</label>
+                <div id="array-input-wrapper">
+                    <input type="text" id="array-input" placeholder="Enter numbers separated by commas (e.g. 8, 3, 5, 1, 9, 2)" autocomplete="off" spellcheck="false">
+                    <button id="btn-load-array" class="btn btn-primary">
+                        <span class="btn-icon">⬆</span> Load Array
+                    </button>
+                </div>
+                <div id="input-error" class="input-error hidden"></div>
+            </div>
+
+            <!-- Algorithm & Random -->
+            <div id="controls-group">
+                <button id="btn-random" class="btn btn-secondary">
+                    <span class="btn-icon">🎲</span> Random Array
+                </button>
+                <div id="algo-select-group">
+                    <label for="algo-select" class="input-label">Algorithm</label>
+                    <div class="select-wrapper">
+                        <select id="algo-select">
+                            <option value="bubble">Bubble Sort</option>
+                            <option value="selection">Selection Sort</option>
+                            <option value="insertion">Insertion Sort</option>
+                            <option value="merge">Merge Sort</option>
+                            <option value="quick" selected>Quick Sort</option>
+                            <option value="heap">Heap Sort</option>
+                            <option value="radix">Radix Sort</option>
+                            <option value="counting">Counting Sort</option>
+                            <option value="bucket">Bucket Sort</option>
+                        </select>
+                        <span class="select-arrow">▾</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Presets & History -->
+        <div id="presets-row">
+            <div id="preset-section">
+                <span class="section-label">Presets:</span>
+                <div id="preset-chips">
+                    <button class="chip" data-preset="nearlySorted">📊 Nearly Sorted</button>
+                    <button class="chip" data-preset="reversed">🔄 Reversed</button>
+                    <button class="chip" data-preset="fewUnique">🔢 Few Unique</button>
+                    <button class="chip" data-preset="random50">🎯 Random 50</button>
+                    <button class="chip" data-preset="large">📈 Large (100)</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Sliders -->
+        <div id="sliders-row">
+            <div class="slider-group">
+                <label for="size-slider" class="input-label">
+                    Array Size: <span id="size-value" class="slider-value">30</span>
+                </label>
+                <input type="range" id="size-slider" min="5" max="100" value="30" step="1">
+            </div>
+            <div class="slider-group">
+                <label for="speed-slider" class="input-label">
+                    Speed: <span id="speed-value" class="slider-value">Medium</span>
+                </label>
+                <input type="range" id="speed-slider" min="1" max="100" value="50" step="1">
+            </div>
+        </div>
+    </section>
+
+    <!-- Mode Toggle & Playback Controls -->
+    <section id="controls-panel">
+        <div id="mode-toggle">
+            <button id="btn-single-mode" class="mode-btn active" data-mode="single">
+                <span class="mode-icon">◉</span> Single Mode
+            </button>
+            <button id="btn-compare-mode" class="mode-btn" data-mode="compare">
+                <span class="mode-icon">◫</span> Compare Mode
+            </button>
+            <div id="mode-slider-bg"></div>
+        </div>
+
+        <div id="compare-algo-select" class="hidden">
+            <label for="algo-select-2" class="input-label">Algorithm 2</label>
+            <div class="select-wrapper">
+                <select id="algo-select-2">
+                    <option value="bubble">Bubble Sort</option>
+                    <option value="selection" selected>Selection Sort</option>
+                    <option value="insertion">Insertion Sort</option>
+                    <option value="merge">Merge Sort</option>
+                    <option value="quick">Quick Sort</option>
+                    <option value="heap">Heap Sort</option>
+                    <option value="radix">Radix Sort</option>
+                    <option value="counting">Counting Sort</option>
+                    <option value="bucket">Bucket Sort</option>
+                </select>
+                <span class="select-arrow">▾</span>
+            </div>
+        </div>
+
+        <div id="playback-controls">
+            <button id="btn-play" class="btn btn-accent">
+                <span class="btn-icon">▶</span> Start
+            </button>
+            <button id="btn-pause" class="btn btn-secondary" disabled>
+                <span class="btn-icon">⏸</span> Pause
+            </button>
+            <button id="btn-step" class="btn btn-secondary" title="Step forward one operation">
+                <span class="btn-icon">⏭</span> Step
+            </button>
+            <button id="btn-reset" class="btn btn-secondary">
+                <span class="btn-icon">↺</span> Reset
+            </button>
+        </div>
+    </section>
+
+    <!-- Visualization Area -->
+    <section id="visualization-area">
+        <!-- Single Mode -->
+        <div id="viz-single">
+            <div id="viz-header" class="viz-header">
+                <h2 id="viz-title" class="viz-title">Quick Sort</h2>
+                <div id="viz-stats" class="stats-bar">
+                    <div class="stat-item">
+                        <span class="stat-label">Comparisons</span>
+                        <span id="stat-comparisons" class="stat-value">0</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Swaps</span>
+                        <span id="stat-swaps" class="stat-value">0</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Time</span>
+                        <span id="stat-time" class="stat-value">0.00s</span>
+                    </div>
+                </div>
+            </div>
+            <div id="bars-container" class="bars-container"></div>
+        </div>
+
+        <!-- Compare Mode -->
+        <div id="viz-compare" class="hidden">
+            <div class="compare-panel">
+                <div class="viz-header">
+                    <h2 id="compare-title-1" class="viz-title">Quick Sort</h2>
+                    <div class="stats-bar">
+                        <div class="stat-item">
+                            <span class="stat-label">Comparisons</span>
+                            <span id="compare-stat-comparisons-1" class="stat-value">0</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">Swaps</span>
+                            <span id="compare-stat-swaps-1" class="stat-value">0</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">Time</span>
+                            <span id="compare-stat-time-1" class="stat-value">0.00s</span>
+                        </div>
+                    </div>
+                </div>
+                <div id="bars-container-1" class="bars-container"></div>
+            </div>
+            <div class="compare-divider"></div>
+            <div class="compare-panel">
+                <div class="viz-header">
+                    <h2 id="compare-title-2" class="viz-title">Selection Sort</h2>
+                    <div class="stats-bar">
+                        <div class="stat-item">
+                            <span class="stat-label">Comparisons</span>
+                            <span id="compare-stat-comparisons-2" class="stat-value">0</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">Swaps</span>
+                            <span id="compare-stat-swaps-2" class="stat-value">0</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">Time</span>
+                            <span id="compare-stat-time-2" class="stat-value">0.00s</span>
+                        </div>
+                    </div>
+                </div>
+                <div id="bars-container-2" class="bars-container"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Education Panel -->
+    <section id="education-panel" class="glass-card">
+        <div id="edu-info">
+            <h3 id="edu-algo-name">Quick Sort</h3>
+            <p id="edu-description"></p>
+            <div id="edu-complexity">
+                <div class="complexity-item">
+                    <span class="complexity-label">Best</span>
+                    <span id="edu-best" class="complexity-value"></span>
+                </div>
+                <div class="complexity-item">
+                    <span class="complexity-label">Average</span>
+                    <span id="edu-average" class="complexity-value"></span>
+                </div>
+                <div class="complexity-item">
+                    <span class="complexity-label">Worst</span>
+                    <span id="edu-worst" class="complexity-value"></span>
+                </div>
+                <div class="complexity-item">
+                    <span class="complexity-label">Space</span>
+                    <span id="edu-space" class="complexity-value"></span>
+                </div>
+                <div class="complexity-item">
+                    <span class="complexity-label">Stable</span>
+                    <span id="edu-stable" class="complexity-value"></span>
+                </div>
+            </div>
+        </div>
+        <div id="edu-pseudocode">
+            <h3>Pseudocode</h3>
+            <pre id="edu-code"></pre>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="app-footer">
+        <p style = "color: #ff0000" >Sorting Algorithm Visualizer </p>
+    </footer>
+
+    <!-- Toast Container -->
+    <div id="toast-container"></div>
+
+    <!-- Scripts (order matters: data → engine → features → controller) -->
+    <script src="js/education.js"></script>
+    <script src="js/algorithms.js"></script>
+    <script src="js/visualizer.js"></script>
+    <script src="js/input.js"></script>
+    <script src="js/compare.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
